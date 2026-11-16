@@ -1,0 +1,322 @@
+@mixin anim-from-side($anim-name, $time: 1s, $distance: -100px){
+
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}
+    {
+        from{
+            transform: translateX($distance);
+            opacity: 0;
+        }
+        to{
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-from-top($anim-name, $time: 1s, $distance: -100px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translateY($distance);
+            opacity: 0;
+        }
+        to{
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-from-bottom($anim-name, $time: 1s, $distance: 100px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translateY($distance);
+            opacity: 0;
+        }
+        to{
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-from-right($anim-name, $time: 1s, $distance: 100px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translateX($distance);
+            opacity: 0;
+        }
+        to{
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-fade-in($anim-name, $time: 1s){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            opacity: 0;
+        }
+        to{
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-scale-in($anim-name, $time: 1s, $scale: 0.8){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: scale($scale);
+            opacity: 0;
+        }
+        to{
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-rotate-in($anim-name, $time: 1s, $rotation: -45deg){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: rotate($rotation);
+            opacity: 0;
+        }
+        to{
+            transform: rotate(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-blur-in($anim-name, $time: 1s, $blur: 8px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            filter: blur($blur);
+            opacity: 0;
+        }
+        to{
+            filter: blur(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-bounce-in($anim-name, $time: 1s, $distance: 40px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translateY($distance) scale(0.8);
+            opacity: 0;
+        }
+        60%{
+            transform: translateY(-10px) scale(1.05);
+            opacity: 1;
+        }
+        to{
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-flip-in($anim-name, $time: 1s){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: perspective(400px) rotateY(-90deg);
+            opacity: 0;
+        }
+        to{
+            transform: perspective(400px) rotateY(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-from-top-left($anim-name, $time: 1s, $distance: -100px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translate($distance, $distance);
+            opacity: 0;
+        }
+        to{
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-from-top-right($anim-name, $time: 1s, $distance: 100px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translate($distance, -$distance);
+            opacity: 0;
+        }
+        to{
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-from-bottom-left($anim-name, $time: 1s, $distance: 100px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translate(-$distance, $distance);
+            opacity: 0;
+        }
+        to{
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-from-bottom-right($anim-name, $time: 1s, $distance: 100px){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: translate($distance, $distance);
+            opacity: 0;
+        }
+        to{
+            transform: translate(0, 0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-zoom-in($anim-name, $time: 1s, $scale: 1.3){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: scale($scale);
+            opacity: 0;
+        }
+        to{
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-pop-in($anim-name, $time: 1s, $scale: 0.3){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: scale($scale);
+            opacity: 0;
+        }
+        70%{
+            transform: scale(1.1);
+            opacity: 1;
+        }
+        to{
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-expand-x-in($anim-name, $time: 1s, $scale: 0){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: scaleX($scale);
+            opacity: 0;
+        }
+        to{
+            transform: scaleX(1);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-expand-y-in($anim-name, $time: 1s, $scale: 0){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: scaleY($scale);
+            opacity: 0;
+        }
+        to{
+            transform: scaleY(1);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-flip-x-in($anim-name, $time: 1s){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: perspective(400px) rotateX(-90deg);
+            opacity: 0;
+        }
+        to{
+            transform: perspective(400px) rotateX(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-skew-in($anim-name, $time: 1s, $skew: -20deg){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: skewX($skew);
+            opacity: 0;
+        }
+        to{
+            transform: skewX(0);
+            opacity: 1;
+        }
+    }
+}
+
+@mixin anim-twist-in($anim-name, $time: 1s, $rotation: -180deg, $scale: 0.5){
+    animation: $anim-name $time ease forwards;
+
+    @keyframes #{$anim-name}{
+        from{
+            transform: rotate($rotation) scale($scale);
+            opacity: 0;
+        }
+        to{
+            transform: rotate(0) scale(1);
+            opacity: 1;
+        }
+    }
+}
