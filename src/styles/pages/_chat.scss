@@ -5,9 +5,13 @@
 
 //MOBILE
 @media (min-width: resp.$mobile-breakpoint) {
-    section.chat{
-        min-height: 100dvh;
-        background: var.$c-bg-gradient;
+    main{
+        height: 500px;
+        section.chat{
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+        }
     }
 }
 

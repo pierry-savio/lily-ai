@@ -1,0 +1,21 @@
+@use '../responsivity/index' as resp;
+@use '../variables/index' as var;
+
+//MOBILE
+@media (min-width: resp.$mobile-breakpoint) {
+    body.chat{
+        min-height: 100dvh;
+        background: var.$c-bg-gradient;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+}
+
+//DESKTOP
+@media (min-width: resp.$desktop-breakpoint) {
+    body.chat{
+        padding: 30px;
+    }
+}
