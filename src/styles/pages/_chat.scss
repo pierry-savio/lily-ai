@@ -1,0 +1,17 @@
+@use '../variables/index' as var;
+@use '../components/index' as comp;
+@use '../mixins/index' as mix;
+@use '../responsivity/index' as resp;
+
+//MOBILE
+@media (min-width: resp.$mobile-breakpoint) {
+    section.chat{
+        min-height: 100dvh;
+        background: var.$c-bg-gradient;
+    }
+}
+
+//DESKTOP
+@media (min-width: resp.$desktop-breakpoint) {
+
+}

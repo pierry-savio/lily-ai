@@ -1,0 +1,74 @@
+@use '../mixins/index' as mix;
+@use '../variables/index' as var;
+@use '../responsivity/index' as resp;
+
+//MOBILE
+@media (min-width: resp.$mobile-breakpoint) {
+    
+    header{
+        position: fixed;
+        width: 100%;
+        padding: 20px;
+        
+        div.header-wrapper{
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 30px;
+            border-radius: 999px;
+            background: var.$c-base2;
+            @include mix.box-shadow-default();
+
+            a.logo-container{
+                @include mix.flex-center();
+                gap: 10px;
+
+                img{
+                    width: 30px;
+                }
+                h1{
+                    font-size: var.$fs-default-mobile;
+                    letter-spacing: 5px;
+                }
+            }
+
+            img.menu{
+                width: 18px;
+                cursor: pointer;
+                transition: 0.2s ease;
+
+                &:hover{
+                    transform: rotate(45deg);
+                }
+                &:active{
+                    transform: scale(0.95) rotate(45deg);
+                }
+            }
+        }
+    }
+}
+
+//DESKTOP
+@media (min-width: resp.$desktop-breakpoint) {
+    header{
+        padding: 30px;
+        
+        div.header-wrapper{
+            padding: 14px 50px;
+
+            a.logo-container{
+                gap: 15px;
+
+                img{
+                    width: 40px;
+                }
+                h1{
+                    font-size: var.$fs-default-desktop;
+                }
+            }
+
+            img.menu{
+                width: 24px;
+            }
+        }
+    }
+}
