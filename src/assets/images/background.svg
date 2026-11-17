@@ -1,0 +1,11 @@
+<svg width="1920" height="1920" viewBox="0 0 1920 1920" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g opacity="0.25">
+<rect width="1920" height="1920" fill="url(#pattern0_13_115)"/>
+</g>
+<defs>
+<pattern id="pattern0_13_115" patternContentUnits="objectBoundingBox" width="0.0114583" height="0.0114583">
+<use xlink:href="#image0_13_115" transform="scale(0.000520833)"/>
+</pattern>
+<image id="image0_13_115" width="22" height="22" preserveAspectRatio="none" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABYAAAAWCAYAAADEtGw7AAAAAXNSR0IArs4c6QAAAE1JREFUOBFjYMAE/4FCIEwRYKJINx7NQ89gRqBviA1PkFqiAc2CApsLRlMFtlAZGDG8cUGzVDH0DCYlN5GUQ2kWFJSkp9FUQUnoDWa9ANxCChcPkK+JAAAAAElFTkSuQmCC"/>
+</defs>
+</svg>
