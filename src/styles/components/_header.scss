@@ -50,6 +50,7 @@
 @media (min-width: resp.$desktop-breakpoint) {
     header{
         padding: 14px 50px;
+        width: calc(100% - 400px);
 
         a.logo-container{
             gap: 15px;
