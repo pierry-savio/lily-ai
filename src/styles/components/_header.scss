@@ -6,8 +6,12 @@
 @media (min-width: resp.$mobile-breakpoint) {
     
     header{
-            width: 100%;
-            display: flex;
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 20px;
+        width: calc(100% - 36px);
+        display: flex;
         justify-content: space-between;
         padding: 12px 30px;
         border-radius: 999px;
