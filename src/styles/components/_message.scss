@@ -1,0 +1,65 @@
+@use '../variables/index' as var;
+@use '../mixins/index' as mix;
+@use '../responsivity/index' as resp;
+
+//MOBILE
+@media (min-width: resp.$mobile-breakpoint) {
+    div.user-message, div.bot-message{
+        display: flex;
+        gap: 16px;
+        width: 100%;
+        
+        p{
+            font-size: var.$fs-default-mobile;
+            text-align: left;
+            padding: 14px 20px;
+            border-radius: 14px;
+            width: 60%;
+            max-width: 600px;
+            @include mix.box-shadow-default();
+        }
+        img{
+            width: 35px;
+            height: 35px;
+            padding: 6px;
+            border-radius: 50%;
+        }
+    }
+
+    div.user-message{
+        justify-content: right;
+        
+        p{
+            background: var.$c-primary;
+        }
+        img{
+            background: var.$c-primary;
+        }
+    }
+
+    div.bot-message{
+        justify-content: left;
+        
+        p{
+            background: var.$c-secundary;
+        }
+        img{
+            background: var.$c-secundary;
+        }
+    }
+}
+
+//DESKTOP
+@media (min-width: resp.$desktop-breakpoint) {
+    div.user-message, div.bot-message{
+        
+        p{
+            font-size: var.$fs-default-desktop;
+            padding: 18px 24px;
+        }
+        img{
+            width: 45px;
+            height: 45px;
+        }
+    }
+}

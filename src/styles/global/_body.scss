@@ -6,7 +6,7 @@
     body.chat{
         min-height: 100dvh;
         background: var.$c-bg-gradient;
-        padding: 18px;
+        padding: 24px 18px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -16,6 +16,6 @@
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
     body.chat{
-        padding: 30px;
+        padding: 30px 200px;
     }
 }
