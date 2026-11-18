@@ -5,86 +5,10 @@
 
 //MOBILE
 @media (min-width: resp.$mobile-breakpoint) {
-    main{
-        section.chat{
-            display: flex;
-            flex-direction: column;
-            justify-content: start;
-
-            div.messages-container{
-                display: flex;
-                flex-direction: column;
-                padding: 90px 0;
-                gap: 30px;
-            }
-        }
-    }
-    section.inputs{
-        display: flex;
-        gap: 10px;
-        position: fixed;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: 20px;
-        width: calc(100% - 36px);
-
-        input{
-            width: 100%;
-            border-radius: 999px;
-            border: none;
-            background: var.$c-base2;
-            padding: 0px 20px;
-            color: var.$c-text;
-            font-size: var.$fs-default-mobile;
-            @include mix.box-shadow-default();
-
-            &::placeholder{
-                color: var.$c-text;
-                opacity: 0.5;
-                letter-spacing: 1px;
-                font-weight: 50;
-            }
-        }
-        button{
-            border: none;
-            border-radius: 50%;
-            background: var.$c-base2;
-            overflow: hidden;
-            padding: 16px;
-            @include mix.flex-center();
-            @include mix.box-shadow-default();
-            aspect-ratio: 1 / 1;
-            img{
-                width: 20px;
-                height: 20px;
-                transition: 0.3s ease;
-            }
-
-            &:hover{
-                img{
-                    transform: rotate(-20deg);
-                }
-            }
-        }
-    }
+    
 }
 
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
-    main{
-        section.chat{
-            div.messages-container{
-                scrollbar-width: none;
-                -ms-overflow-style: none; 
-            }
-        }
-    }
-
-    section.inputs{
-        width: calc(100% - 400px);
-        input{
-            padding: 0px 30px;
-            font-size: var.$fs-default-desktop;
-        }
-    }
+    
 }

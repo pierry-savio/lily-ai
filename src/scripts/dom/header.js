@@ -16,4 +16,4 @@ header.innerHTML =
 
 <img src="${MENU_PATH}" alt="Menu" class="menu" id="menu_btn">
 `;
-document.getElementsByTagName('body')[0].prepend(header);
+document.getElementsByTagName('main')[0].prepend(header);

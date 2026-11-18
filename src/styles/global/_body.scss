@@ -3,19 +3,15 @@
 
 //MOBILE
 @media (min-width: resp.$mobile-breakpoint) {
-    body.chat{
+    body{
         min-height: 100dvh;
         background: var.$c-bg-gradient;
-        padding: 24px 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
     }
 }
 
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
-    body.chat{
+    body{
         padding: 30px 200px;
     }
 }
