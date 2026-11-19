@@ -13,8 +13,8 @@
             border-radius: 30px;
             padding: 16px 24px;
             font-size: var.$fs-default-mobile;
-            width: 80%;
-            max-width: 500px;
+            width: fit-content;
+            max-width: 80%;
             @include mix.box-shadow-default();
         }
         img{
@@ -29,6 +29,7 @@
 
         p{
             background: var.$c-primary;
+            text-align: end;
         }
         img{
             background: var.$c-primary;
@@ -49,12 +50,17 @@
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
     div.message{
-
-    }
-    div.message.user{
-
-    }
-    div.message.bot{
+        gap: 16px;
         
+        p{
+            padding: 18px 28px;
+            font-size: var.$fs-default-desktop;
+            max-width: 475px;
+        }
+        img{
+            width: 50px;
+            height: 50px;
+            padding: 8px;
+        }
     }
 }

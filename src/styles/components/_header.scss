@@ -44,5 +44,23 @@
 
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
-   
+   header{
+        padding: 14px 45px;
+
+        a.logo-container{
+            gap: 16px;
+
+            img{
+                width: 40px;
+            }
+            h1{
+                font-size: var.$fs-default-desktop;
+                letter-spacing: 7px;
+            }
+        }
+
+        img.menu{
+            width: 22px;
+        }
+    }
 }

@@ -56,6 +56,14 @@
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
     section.inputs{
-        
+        gap: 18px;
+
+        input{
+            padding: 0 34px;
+            font-size: var.$fs-default-desktop;
+        }
+        button{
+            padding: 16px;
+        }
     }
 }
