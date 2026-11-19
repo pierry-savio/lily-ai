@@ -6,11 +6,7 @@
 @media (min-width: resp.$mobile-breakpoint) {
     
     header{
-        position: fixed;
-        left: 50%;
-        transform: translateX(-50%);
-        top: 20px;
-        width: calc(100% - 36px);
+        width: 100%;
         display: flex;
         justify-content: space-between;
         padding: 12px 30px;
@@ -40,7 +36,7 @@
                 transform: rotate(15deg);
             }
             &:active{
-                transform: scale(0.95) rotate(45deg);
+                transform: scale(0.95) rotate(15deg);
             }
         }
     }
@@ -48,23 +44,5 @@
 
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
-    header{
-        padding: 14px 50px;
-        width: calc(100% - 400px);
-
-        a.logo-container{
-            gap: 15px;
-
-            img{
-                width: 40px;
-            }
-            h1{
-                font-size: var.$fs-default-desktop;
-            }
-        }
-
-        img.menu{
-            width: 24px;
-        }
-    }
+   
 }

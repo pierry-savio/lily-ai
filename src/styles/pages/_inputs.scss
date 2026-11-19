@@ -1,0 +1,61 @@
+@use '../variables/index' as var;
+@use '../components/index' as comp;
+@use '../mixins/index' as mix;
+@use '../responsivity/index' as resp;
+
+//MOBILE
+@media (min-width: resp.$mobile-breakpoint) {
+    section.inputs{
+        display: flex;
+        gap: 14px;
+
+        input,button{
+            @include mix.box-shadow-default();
+        }
+
+        input{
+            flex: 1;
+            border-radius: 999px;
+            border: none;
+            background: var.$c-base2;
+            padding: 0 24px;
+            font-size: var.$fs-default-mobile;
+
+            &:focus{
+                outline: none;
+            }
+
+        }
+        button{
+            border: none;
+            padding: 14px;
+            background: var.$c-base2;
+            border-radius: 50%;
+            @include mix.flex-center();
+
+            img{
+                width: 24px;
+                height: 24px;
+                transition: 0.3s ease;
+            }
+
+            &:hover{
+                img{
+                    transform: rotate(-10deg) scale(1.04);
+                }
+            }
+            &:active{
+                img{
+                    transform: rotate(10deg) scale(1);
+                }
+            }
+        }
+    }
+}
+
+//DESKTOP
+@media (min-width: resp.$desktop-breakpoint) {
+    section.inputs{
+        
+    }
+}

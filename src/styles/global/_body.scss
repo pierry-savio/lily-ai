@@ -4,14 +4,11 @@
 //MOBILE
 @media (min-width: resp.$mobile-breakpoint) {
     body{
-        min-height: 100dvh;
         background: var.$c-bg-gradient;
     }
 }
 
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
-    body{
-        padding: 30px 200px;
-    }
+
 }

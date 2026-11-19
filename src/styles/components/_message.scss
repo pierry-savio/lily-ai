@@ -4,31 +4,29 @@
 
 //MOBILE
 @media (min-width: resp.$mobile-breakpoint) {
-    div.user-message, div.bot-message{
+    div.message{
         display: flex;
-        gap: 16px;
-        width: 100%;
+        align-items: start;
+        gap: 10px;
         
         p{
+            border-radius: 30px;
+            padding: 16px 24px;
             font-size: var.$fs-default-mobile;
-            text-align: left;
-            padding: 14px 20px;
-            border-radius: 14px;
-            width: 60%;
-            max-width: 600px;
+            width: 80%;
+            max-width: 500px;
             @include mix.box-shadow-default();
         }
         img{
-            width: 35px;
-            height: 35px;
-            padding: 6px;
+            width: 40x;
+            height: 40px;
             border-radius: 50%;
+            padding: 6px;
         }
     }
+    div.message.user{
+        justify-content: end;
 
-    div.user-message{
-        justify-content: right;
-        
         p{
             background: var.$c-primary;
         }
@@ -36,10 +34,9 @@
             background: var.$c-primary;
         }
     }
+    div.message.bot{
+        justify-content: start;
 
-    div.bot-message{
-        justify-content: left;
-        
         p{
             background: var.$c-secundary;
         }
@@ -51,15 +48,13 @@
 
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
-    div.user-message, div.bot-message{
+    div.message{
+
+    }
+    div.message.user{
+
+    }
+    div.message.bot{
         
-        p{
-            font-size: var.$fs-default-desktop;
-            padding: 18px 24px;
-        }
-        img{
-            width: 45px;
-            height: 45px;
-        }
     }
 }

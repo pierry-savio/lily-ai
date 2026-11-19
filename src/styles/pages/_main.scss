@@ -1,0 +1,24 @@
+@use '../variables/index' as var;
+@use '../components/index' as comp;
+@use '../mixins/index' as mix;
+@use '../responsivity/index' as resp;
+
+//MOBILE
+@media (min-width: resp.$mobile-breakpoint) {
+    main {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        
+        height: 100dvh;
+        gap: 0px;
+    }
+}
+
+//DESKTOP
+@media (min-width: resp.$desktop-breakpoint) {
+    main{
+        padding: 20px 20dvw;
+    }
+}
