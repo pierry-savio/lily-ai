@@ -9,13 +9,16 @@
         align-items: start;
         gap: 10px;
         
+        p,img{
+            @include mix.box-shadow-default();
+        }
+
         p{
             border-radius: 30px;
             padding: 16px 24px;
             font-size: var.$fs-default-mobile;
             width: fit-content;
             max-width: 80%;
-            @include mix.box-shadow-default();
         }
         img{
             width: 40x;
