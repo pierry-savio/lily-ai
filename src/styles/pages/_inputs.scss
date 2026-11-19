@@ -24,7 +24,10 @@
             &:focus{
                 outline: none;
             }
-
+            &::placeholder{
+                color: var.$c-text;
+                opacity: 0.25;
+            }
         }
         button{
             border: none;
@@ -36,12 +39,14 @@
             img{
                 width: 24px;
                 height: 24px;
+                opacity: 0.5;
                 transition: 0.3s ease;
             }
 
             &:hover{
                 img{
                     transform: rotate(-10deg) scale(1.04);
+                    opacity: 1;
                 }
             }
             &:active{
