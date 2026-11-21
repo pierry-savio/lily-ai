@@ -5,6 +5,9 @@
 
 //MOBILE
 @media (min-width: resp.$mobile-breakpoint) {
+    main{
+        height: 100dvh;
+    }
     main.main-chat {
         padding: 16px;
         display: flex;

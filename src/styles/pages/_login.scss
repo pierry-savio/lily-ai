@@ -6,51 +6,116 @@
 //MOBILE
 @media (min-width: resp.$mobile-breakpoint) {
     main.login{
-        div.logo-container{
-            img{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 26px;
 
+        div.logo-container{
+            @include mix.flex-center();
+            gap: 8px;
+            margin-bottom: 60px;
+
+            img{
+                width: 45px;
             }
             h1{
-
+                font-size: 26px;
+                letter-spacing: 4px;
+                font-weight: 750;
             }
         }
 
         div.content{
-            div.inputs-container{
-                h2{
 
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+
+            div.inputs-container{
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+
+                h2{
+                    font-size: 26px;
+                    font-weight: 750;
                 }
 
                 div.inputs{
-                    label{
+                    display: flex;
+                    flex-direction: column;
+                    gap: 15px;
+                    div.input{
+                        display: flex;
+                        flex-direction: column;
+                        gap: 5px;
+                        
+                        label{
+                            font-size: 16px;
+                            font-weight: 750;
+                        }
+                        input{
+                            background: var.$c-base2;
+                            font-size: 14px;
+                            padding: 14px 20px;
+                            border: none;
+                            border-radius: 6px;
+                            color: var.$c-text;
+                            @include mix.box-shadow-default();
 
-                    }
-                    input{
-
+                            &::placeholder{
+                                color: var.$c-text;
+                                opacity: 0.5;
+                            }
+                        }
                     }
                 }
 
                 button{
+                    background: var.$c-secundary;
+                    padding: 14px 20px;
+                    font-size: 16px;
+                    font-weight: 750;
+                    border: none;
+                    border-radius: 20px;
+                    letter-spacing: 5px;
+                    @include mix.box-shadow-default();
+                    transition: 0.3s ease;
 
+                    &:hover{
+                        background: var.$c-primary;
+                        transform: translateY(-2px);
+                    }
+                    &:active{
+                        background: var.$c-secundary;
+                        transform: translateY(0);
+                    }
                 }
             }
 
             p.register-btn{
-
+                margin-top: 60px;
+                font-size: 14px;
+                opacity: 0.5;
+                text-align: center;
+                a{
+                    span.bold{
+                        font-weight: 900;
+                    }
+                }
             }
 
             p.pierry{
-
+                font-size: 14px;
+                opacity: 0.5;
+                text-align: center;
+                margin-top: 30px;
             }
         }
 
         div.logo-container-desktop{
-            img{
-
-            }
-            h1{
-
-            }
+            display: none;
         }
     }
 }
@@ -58,6 +123,48 @@
 //DESKTOP
 @media (min-width: resp.$desktop-breakpoint) {
     main.login{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        place-items: center;
+        padding: 80px;
         
+        div.logo-container{
+            display: none;
+        }
+
+        div.content{ 
+            width: 100%;
+            gap: 30px;
+
+            div.inputs-container{
+                gap: 60px;
+
+                h2{
+                    font-size: 40px;
+                }
+            }
+
+            p.register-btn{
+                text-align: left;
+            }
+
+            p.pierry{
+                text-align: left;
+            }
+        }
+
+        div.logo-container-desktop{
+            @include mix.flex-center();
+            gap: 20px;
+
+            img{
+                width: 90px;
+            }
+            h1{
+                font-size: 40px;
+                letter-spacing: 4px;
+                font-weight: 750;
+            }
+        }
     }
 }
