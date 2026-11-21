@@ -16,7 +16,9 @@
 </head>
 <body>
     <main class="main-chat">
-        <section class="chat">
+        <section class="chat" id="bot_chat_container">
+            
+            <!--
             <div class="message user">
                 <p>Olá! Tudo bem?</p>
                 <img src="./src/assets/icons/icon-user.svg" alt="User">
@@ -26,31 +28,13 @@
                 <img src="./src/assets/images/favicon.svg" alt="User">
                 <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut corrupti voluptas delectus reiciendis similique perspiciatis labore veniam consectetur quidem optio porro facere recusandae nobis, itaque, vero, nulla beatae aspernatur odio.</p>
             </div>
-
-            <div class="message user">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut corrupti voluptas delectus reiciendis similique perspiciatis labore veniam consectetur quidem optio porro facere recusandae nobis, itaque, vero, nulla beatae aspernatur odio.</p>
-                <img src="./src/assets/icons/icon-user.svg" alt="User">
-            </div>
-
-            <div class="message bot">
-                <img src="./src/assets/images/favicon.svg" alt="User">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut corrupti voluptas delectus reiciendis similique perspiciatis labore veniam consectetur quidem optio porro facere recusandae nobis, itaque, vero, nulla beatae aspernatur odio.</p>
-            </div>
-
-            <div class="message user">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut corrupti voluptas delectus reiciendis similique perspiciatis labore veniam consectetur quidem optio porro facere recusandae nobis, itaque, vero, nulla beatae aspernatur odio.</p>
-                <img src="./src/assets/icons/icon-user.svg" alt="User">
-            </div>
-
-            <div class="message bot">
-                <img src="./src/assets/images/favicon.svg" alt="User">
-                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut corrupti voluptas delectus reiciendis similique perspiciatis labore veniam consectetur quidem optio porro facere recusandae nobis, itaque, vero, nulla beatae aspernatur odio.</p>
-            </div>
+            -->
+            
         </section> 
         
         <section class="inputs">
-            <input type="text" placeholder="Digite algo aqui...">
-            <button><img src="./src/assets/icons/icon-plane.svg" alt="Send"></button>
+            <input type="text" placeholder="Digite algo aqui..." id="prompt_input">
+            <button><img src="./src/assets/icons/icon-plane.svg" alt="Send" id="send_prompt_btn"></button>
         </section>
         
         <!--ASIDE - CONVERSATONS-->
@@ -142,6 +126,7 @@
 
     <!-- COMPONENTS -->
     <!-- header -->
+     <script src="./src/scripts/ia/lily.js" type="module"></script>
     <script src="./src/scripts/dom/header.js"></script>
     <script src="./src/scripts/main.js" type="module"></script>
     <script src="./src/scripts/dom/background.js"></script>
