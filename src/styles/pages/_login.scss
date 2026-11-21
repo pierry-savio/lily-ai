@@ -1,0 +1,63 @@
+@use '../variables/index' as var;
+@use '../components/index' as comp;
+@use '../mixins/index' as mix;
+@use '../responsivity/index' as resp;
+
+//MOBILE
+@media (min-width: resp.$mobile-breakpoint) {
+    main.login{
+        div.logo-container{
+            img{
+
+            }
+            h1{
+
+            }
+        }
+
+        div.content{
+            div.inputs-container{
+                h2{
+
+                }
+
+                div.inputs{
+                    label{
+
+                    }
+                    input{
+
+                    }
+                }
+
+                button{
+
+                }
+            }
+
+            p.register-btn{
+
+            }
+
+            p.pierry{
+
+            }
+        }
+
+        div.logo-container-desktop{
+            img{
+
+            }
+            h1{
+
+            }
+        }
+    }
+}
+
+//DESKTOP
+@media (min-width: resp.$desktop-breakpoint) {
+    main.login{
+        
+    }
+}

@@ -9,6 +9,4 @@ bg.style.top = "0";
 bg.style.zIndex = "-1";
 bg.style.width = "100dvw";
 bg.style.height = "100dvh";
-
-
 body.appendChild(bg);
