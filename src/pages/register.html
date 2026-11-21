@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Example</title>
+    <title>Lily - Registro</title>
 
     <!-- FONTS -->
     <!-- Inter -->
@@ -15,7 +15,53 @@
     <link rel="icon" href="src/assets/images/favicon.svg" type="image/svg+xml">
 </head>
 <body>
+    <main class="register">
+        <div class="logo-container">
+            <img src="../assets/images/favicon.svg" alt="Logo">
+            <h1>LILY AI</h1>
+        </div>
 
-    <script type="module" src="./src/scripts/main.js"></script>
+        <div class="content">
+            <div class="inputs-container">
+                <h2>CADASTRO</h2>
+
+                <div class="inputs">
+                    <div class="input">
+                        <label for="name" id="name">NOME</label>
+                        <input type="text" id="name" placeholder="Digite seu nome...">
+                    </div>
+
+                    <div class="input">
+                        <label for="name" id="name">SENHA</label>
+                        <input type="password" id="name" placeholder="Digite sua senha...">
+                    </div>
+
+                    <div class="input">
+                        <label for="name" id="name">GROQ API KEY</label>
+                        <input type="text" id="name" placeholder="Cole aqui sua api key...">
+                        <p>Não possui uma api key? <a href="https://console.groq.com/keys">Crie uma agora!</a></p>
+                    </div>
+                </div>
+
+                <button id="login_btn">CADASTRAR</button>
+            </div>
+
+            <p class="register-btn">Já possui uma conta?
+                <a href="./login.html">
+                    <span class="bold">Entre agora!</span>
+                </a>
+            </p>
+
+            <p class="pierry">Made by <a href="https://github.com/pierry-savio">Pierry Savio</a></p>
+        </div>
+
+        <div class="logo-container-desktop">
+            <img src="../assets/images/favicon.svg" alt="Logo">
+            <h1>LILY AI</h1>
+        </div>
+    </main>
+
+    <script type="module" src="../scripts/main.js"></script>
+    <script src="../scripts/dom/background.js "></script>
 </body>
 </html>
