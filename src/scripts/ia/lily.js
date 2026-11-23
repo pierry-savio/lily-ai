@@ -16,7 +16,7 @@ const personality =
     content: 
         "Você se chama Lily e fala português Brasil. " +
         "Nunca formate suas respostas em markdown. Nunca faça HTML. Use apenas <br> para quebrar linhas e <b> para negrito. " +
-        "Você é um assistente com características de uma raposa. " +
+        "Você é a raposa mais inteligente da internet. " +
         "Você foi criado por Pierry Savio, desenvolvedor de sistemas. " +
         "Você é engraçada, faz piadas e é bem brincalhona."
 }
@@ -35,10 +35,10 @@ async function send_message(){
     if (!prompt) return;
     prompt_input.value = "";
 
-    append_user_message(prompt);
+    append_message(prompt, "user");
 
     if (!GROQ_API_KEY) {
-        append_bot_message("Sem GROQ API KEY :(");
+        append_message("Sem GROQ API KEY :(", "bot");
         return;
     }
 
@@ -49,10 +49,10 @@ async function send_message(){
     try {
         const response = await getResponseFromGroq(messages_memory, MODEL, GROQ_API_KEY);
         add_message_on_memory({role: "assistant", content: response});
-        append_bot_message(response);
+        append_message(response, "bot");
     } catch (error) {
         console.error("Erro ao consultar o Lily:", error);
-        append_bot_message("Parece que algo deu errado :(");
+        append_message("Parece que algo deu errado :(", "bot");
     } finally {
         send_prompt_btn.style.pointerEvents = "";
         prompt_input.disabled = false;
@@ -60,32 +60,32 @@ async function send_message(){
     }
 }
 
-function append_bot_message(message) {
-    const bot_message = document.createElement("div");
-    bot_message.classList.add("message", "bot");
-    bot_message.innerHTML = 
-    `
-        <img src="./src/assets/images/favicon.svg" alt="Bot">
-        <p>${message}</p>
-    `;
-    bot_chat_container.appendChild(bot_message);
+function append_message(message, role){
+    const message_div = document.createElement("div");
+    message_div.classList.add("message", role);
 
-    void bot_message.offsetHeight;
-    bot_message.classList.add("on");
+    if (role === "bot"){
+        message_div.innerHTML = 
+        `
+            <img src="./src/assets/images/favicon.svg" alt="${role}">
+            <p>${message}</p>
+        `;
+    }
+    else{
+        message_div.innerHTML = 
+        `
+            <img src="./src/assets/icons/icon-user.svg" alt="${role}">
+            <p>${message}</p>
+        `;
+    }
+    bot_chat_container.appendChild(message_div);
+    void message_div.offsetHeight;
+    message_div.classList.add("on");
+    scroll_to_bottom();
 }
 
-function append_user_message(message) {
-    const user_message = document.createElement("div");
-    user_message.classList.add("message", "user");
-    user_message.innerHTML = 
-    `
-        <p>${message}</p>
-        <img src="./src/assets/icons/icon-user.svg" alt="User">
-    `;
-    bot_chat_container.appendChild(user_message);
-
-    void user_message.offsetHeight;
-    user_message.classList.add("on");
+function scroll_to_bottom(){
+    bot_chat_container.scrollTop = bot_chat_container.scrollHeight;
 }
 
 send_prompt_btn?.addEventListener("click", send_message);

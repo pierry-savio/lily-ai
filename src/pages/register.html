@@ -27,23 +27,28 @@
 
                 <div class="inputs">
                     <div class="input">
-                        <label for="name" id="name">NOME</label>
-                        <input type="text" id="name" placeholder="Digite seu nome...">
+                        <label for="name" id="name_label">NOME</label>
+                        <input type="text" id="name_input" placeholder="Digite seu nome...">
                     </div>
 
                     <div class="input">
-                        <label for="name" id="name">SENHA</label>
-                        <input type="password" id="name" placeholder="Digite sua senha...">
+                        <label for="password" id="password_label">SENHA</label>
+                        <input type="password" id="password_input" placeholder="Digite sua senha...">
                     </div>
 
                     <div class="input">
-                        <label for="name" id="name">GROQ API KEY</label>
-                        <input type="text" id="name" placeholder="Cole aqui sua api key...">
+                        <label for="email" id="email_label">EMAIL</label>
+                        <input type="email" id="email_input" placeholder="Digite seu email...">
+                    </div>
+
+                    <div class="input">
+                        <label for="groq" id="groq_label">GROQ API KEY</label>
+                        <input type="text" id="groq_input" placeholder="Cole aqui sua api key...">
                         <p>Não possui uma api key? <a href="https://console.groq.com/keys">Crie uma agora!</a></p>
                     </div>
                 </div>
 
-                <button id="login_btn">CADASTRAR</button>
+                <button id="register_btn">CADASTRAR</button>
             </div>
 
             <p class="register-btn">Já possui uma conta?
@@ -61,7 +66,8 @@
         </div>
     </main>
 
-    <script type="module" src="../scripts/main.js"></script>
+    <script src="../scripts/main.js" type="module" ></script>
     <script src="../scripts/dom/background.js "></script>
+    <script src="../scripts/database/auth/signup.js" type="module"></script>
 </body>
 </html>
