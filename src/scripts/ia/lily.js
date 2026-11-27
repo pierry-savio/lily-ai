@@ -1,4 +1,7 @@
 import { getResponseFromGroq } from './groq-api';
+import bot_icon from '../../assets/images/favicon.svg';
+import user_icon from '../../assets/icons/icon-user.svg';
+import trash_icon from '../../assets/icons/icon-trash.svg';
 import { requireSession, logout } from '../database/auth/guard.js';
 import {
     getGroqKey,
@@ -11,7 +14,7 @@ import {
 
 //API Configs
 const MODEL = "openai/gpt-oss-120b";
-let GROQ_API_KEY = null;
+let GROQ_API_KEY = null;            // vem do banco (chave cadastrada pelo usuário)
 
 //Elements
 const prompt_input = document.getElementById("prompt_input");
@@ -33,7 +36,7 @@ const personality =
         "Você é engraçada, faz piadas e é bem brincalhona."
 }
 
-//Memory
+//Memory (o que é enviado para a IA a cada pergunta)
 const messages_memory = [];
 messages_memory.push(personality);
 
@@ -46,6 +49,7 @@ function reset_memory(){
     messages_memory.push(personality);
 }
 
+//Estado da conversa aberta (null = ainda não existe no banco)
 let current_conversation_id = null;
 let is_busy = false;
 
@@ -54,7 +58,7 @@ init();
 
 async function init(){
     const session = await requireSession();
-    if (!session) return;
+    if (!session) return;                       // redirecionado para o login
 
     try {
         GROQ_API_KEY = await getGroqKey();
@@ -83,15 +87,18 @@ async function send_message(){
     set_busy(true);
 
     try {
+        // 1. Primeira mensagem: cria a conversa no banco (título = início da pergunta)
         if (!current_conversation_id) {
             const conversation = await createConversation(prompt.slice(0, 40));
             current_conversation_id = conversation.id;
             await render_conversations();
         }
 
+        // 2. Salva a pergunta
         add_message_on_memory({role: "user", content: prompt});
         await saveMessage(current_conversation_id, "user", prompt);
 
+        // 3. Pergunta para a IA e salva a resposta
         const response = await getResponseFromGroq(messages_memory, MODEL, GROQ_API_KEY);
         add_message_on_memory({role: "assistant", content: response});
         await saveMessage(current_conversation_id, "assistant", response);
@@ -100,6 +107,7 @@ async function send_message(){
     } catch (error) {
         console.error("Erro ao consultar o Lily:", error);
 
+        // não deixa uma pergunta sem resposta na memória enviada para a IA
         if (messages_memory[messages_memory.length - 1]?.role === "user") {
             messages_memory.pop();
         }
@@ -127,16 +135,16 @@ async function render_conversations(){
             item.classList.add("conversation");
 
             const title = document.createElement("p");
-            title.textContent = conversation.title;
+            title.textContent = conversation.title;     // textContent: nunca interpreta HTML
 
             const trash = document.createElement("img");
-            trash.src = "./src/assets/icons/icon-trash.svg";
+            trash.src = trash_icon;
             trash.alt = "Delete conversation";
 
             item.addEventListener("click", () => open_conversation(conversation.id));
 
             trash.addEventListener("click", async (e) => {
-                e.stopPropagation();
+                e.stopPropagation();                    // não abre a conversa ao apagar
                 try {
                     await deleteConversation(conversation.id);
                     if (conversation.id === current_conversation_id) new_conversation();
@@ -167,6 +175,7 @@ async function open_conversation(id){
 
         for (const message of saved_messages) {
             add_message_on_memory({role: message.role, content: message.content});
+            // no banco é "assistant"; no CSS a classe é "bot"
             append_message(message.content, message.role === "assistant" ? "bot" : "user");
         }
 
@@ -189,6 +198,7 @@ function close_aside(){
     document.getElementsByTagName("main")[0]?.classList.remove("aside-opened");
 }
 
+//Messages on screen
 function escape_html(text){
     return text
         .replace(/&/g, "&amp;")
@@ -198,6 +208,7 @@ function escape_html(text){
         .replace(/'/g, "&#39;");
 }
 
+// A Lily pode usar apenas <br>, <b> e </b>. Todo o resto vira texto puro.
 function format_bot_message(text){
     return escape_html(text)
         .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
@@ -212,9 +223,7 @@ function append_message(message, role){
 
     const img = document.createElement("img");
     img.alt = role;
-    img.src = role === "bot"
-        ? "./src/assets/images/favicon.svg"
-        : "./src/assets/icons/icon-user.svg";
+    img.src = role === "bot" ? bot_icon : user_icon;
 
     const p = document.createElement("p");
     if (role === "bot") p.innerHTML = format_bot_message(message);

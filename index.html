@@ -71,13 +71,12 @@
         </aside>
     </main>
 
-    <!-- COMPONENTS -->
-    <!-- header -->
-     <script src="./src/scripts/ia/lily.js" type="module"></script>
-    <script src="./src/scripts/dom/header.js"></script>
+    <!-- SCRIPTS (todos como module: o Vite só inclui no build o que é module) -->
+    <!-- A ordem importa: o header cria o botão de menu usado pelo aside-toggle -->
+    <script src="./src/scripts/dom/header.js" type="module"></script>
     <script src="./src/scripts/main.js" type="module"></script>
-    <script src="./src/scripts/dom/background.js"></script>
-    <script src="./src/scripts/pages/aside-toggle.js"></script>
-    
+    <script src="./src/scripts/dom/background.js" type="module"></script>
+    <script src="./src/scripts/pages/aside-toggle.js" type="module"></script>
+    <script src="./src/scripts/ia/lily.js" type="module"></script>
 </body>
 </html>

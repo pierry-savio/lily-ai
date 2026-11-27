@@ -8,8 +8,10 @@ const groq_input = document.getElementById("groq_input");
 const register_btn = document.getElementById("register_btn");
 const form_message = document.getElementById("form_message");
 
+// Caminho relativo a src/pages/register.html
 const CHAT_PAGE = "../../index.html";
 
+// Register event
 register_btn.addEventListener("click", async (event) => {
     event.preventDefault();
 
@@ -46,8 +48,10 @@ register_btn.addEventListener("click", async (event) => {
     }
 });
 
+// Sign Up (retorna true se tudo deu certo)
 async function signUp(email, password, nome, groq_api_key) {
 
+    // 1. Criar usuário no Auth (o trigger cria o profile usando o nome)
     const { data, error } = await supabase.auth.signUp({
         email,
         password,
@@ -69,6 +73,9 @@ async function signUp(email, password, nome, groq_api_key) {
         return false;
     }
 
+    // 2. Verificar sessão
+    // Sem sessão = "Confirm email" está ligado no Supabase. Sem sessão, o RLS bloqueia
+    // o insert em user_secrets. Para estudar, desative em Authentication > Providers > Email.
     if (!data.session) {
         console.error("Nenhuma sessão criada. Verifique se Confirm Email está desativado.");
         show_message(
@@ -79,6 +86,7 @@ async function signUp(email, password, nome, groq_api_key) {
         return false;
     }
 
+    // 3. Salvar a chave Groq do usuário
     const { error: userSecretsError } = await supabase
         .from("user_secrets")
         .insert({
