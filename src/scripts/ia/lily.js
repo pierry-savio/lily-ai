@@ -1,13 +1,25 @@
 import { getResponseFromGroq } from './groq-api';
+import { requireSession, logout } from '../database/auth/guard.js';
+import {
+    getGroqKey,
+    createConversation,
+    listConversations,
+    getMessages,
+    saveMessage,
+    deleteConversation
+} from '../database/crud.js';
 
 //API Configs
-const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY;
 const MODEL = "openai/gpt-oss-120b";
+let GROQ_API_KEY = null;
 
 //Elements
 const prompt_input = document.getElementById("prompt_input");
 const send_prompt_btn = document.getElementById("send_prompt_btn");
 const bot_chat_container = document.getElementById("bot_chat_container");
+const conversations_list = document.querySelector(".conversations");
+const new_conversation_btn = document.getElementById("new_conversation_btn");
+const logout_btn = document.querySelector(".logout-container");
 
 //Personality
 const personality = 
@@ -29,8 +41,34 @@ function add_message_on_memory(message){
     messages_memory.push(message);
 }
 
+function reset_memory(){
+    messages_memory.length = 0;
+    messages_memory.push(personality);
+}
+
+let current_conversation_id = null;
+let is_busy = false;
+
+//Init
+init();
+
+async function init(){
+    const session = await requireSession();
+    if (!session) return;
+
+    try {
+        GROQ_API_KEY = await getGroqKey();
+    } catch (error) {
+        console.error("Erro ao buscar a chave Groq:", error);
+    }
+
+    await render_conversations();
+}
+
 //Send message logic
 async function send_message(){
+    if (is_busy) return;
+
     const prompt = prompt_input.value.trim();
     if (!prompt) return;
     prompt_input.value = "";
@@ -42,42 +80,147 @@ async function send_message(){
         return;
     }
 
-    add_message_on_memory({role: "user", content: prompt});
-    send_prompt_btn.style.pointerEvents = "none";
-    prompt_input.disabled = true;
+    set_busy(true);
 
     try {
+        if (!current_conversation_id) {
+            const conversation = await createConversation(prompt.slice(0, 40));
+            current_conversation_id = conversation.id;
+            await render_conversations();
+        }
+
+        add_message_on_memory({role: "user", content: prompt});
+        await saveMessage(current_conversation_id, "user", prompt);
+
         const response = await getResponseFromGroq(messages_memory, MODEL, GROQ_API_KEY);
         add_message_on_memory({role: "assistant", content: response});
+        await saveMessage(current_conversation_id, "assistant", response);
+
         append_message(response, "bot");
     } catch (error) {
         console.error("Erro ao consultar o Lily:", error);
+
+        if (messages_memory[messages_memory.length - 1]?.role === "user") {
+            messages_memory.pop();
+        }
         append_message("Parece que algo deu errado :(", "bot");
     } finally {
-        send_prompt_btn.style.pointerEvents = "";
-        prompt_input.disabled = false;
+        set_busy(false);
         prompt_input.focus();
     }
+}
+
+function set_busy(value){
+    is_busy = value;
+    send_prompt_btn.style.pointerEvents = value ? "none" : "";
+    prompt_input.disabled = value;
+}
+
+//Conversations
+async function render_conversations(){
+    try {
+        const conversations = await listConversations();
+        conversations_list.innerHTML = "";
+
+        for (const conversation of conversations) {
+            const item = document.createElement("div");
+            item.classList.add("conversation");
+
+            const title = document.createElement("p");
+            title.textContent = conversation.title;
+
+            const trash = document.createElement("img");
+            trash.src = "./src/assets/icons/icon-trash.svg";
+            trash.alt = "Delete conversation";
+
+            item.addEventListener("click", () => open_conversation(conversation.id));
+
+            trash.addEventListener("click", async (e) => {
+                e.stopPropagation();
+                try {
+                    await deleteConversation(conversation.id);
+                    if (conversation.id === current_conversation_id) new_conversation();
+                    await render_conversations();
+                } catch (error) {
+                    console.error("Erro ao apagar conversa:", error);
+                }
+            });
+
+            item.append(title, trash);
+            conversations_list.appendChild(item);
+        }
+    } catch (error) {
+        console.error("Erro ao listar conversas:", error);
+    }
+}
+
+async function open_conversation(id){
+    if (is_busy) return;
+    set_busy(true);
+
+    try {
+        const saved_messages = await getMessages(id);
+
+        current_conversation_id = id;
+        reset_memory();
+        bot_chat_container.innerHTML = "";
+
+        for (const message of saved_messages) {
+            add_message_on_memory({role: message.role, content: message.content});
+            append_message(message.content, message.role === "assistant" ? "bot" : "user");
+        }
+
+        close_aside();
+    } catch (error) {
+        console.error("Erro ao abrir conversa:", error);
+    } finally {
+        set_busy(false);
+    }
+}
+
+function new_conversation(){
+    current_conversation_id = null;
+    reset_memory();
+    bot_chat_container.innerHTML = "";
+}
+
+function close_aside(){
+    document.getElementById("aside")?.classList.add("closed");
+    document.getElementsByTagName("main")[0]?.classList.remove("aside-opened");
+}
+
+function escape_html(text){
+    return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function format_bot_message(text){
+    return escape_html(text)
+        .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
+        .replace(/&lt;b&gt;/gi, "<b>")
+        .replace(/&lt;\/b&gt;/gi, "</b>")
+        .replace(/\n/g, "<br>");
 }
 
 function append_message(message, role){
     const message_div = document.createElement("div");
     message_div.classList.add("message", role);
 
-    if (role === "bot"){
-        message_div.innerHTML = 
-        `
-            <img src="./src/assets/images/favicon.svg" alt="${role}">
-            <p>${message}</p>
-        `;
-    }
-    else{
-        message_div.innerHTML = 
-        `
-            <img src="./src/assets/icons/icon-user.svg" alt="${role}">
-            <p>${message}</p>
-        `;
-    }
+    const img = document.createElement("img");
+    img.alt = role;
+    img.src = role === "bot"
+        ? "./src/assets/images/favicon.svg"
+        : "./src/assets/icons/icon-user.svg";
+
+    const p = document.createElement("p");
+    if (role === "bot") p.innerHTML = format_bot_message(message);
+    else p.textContent = message;
+
+    message_div.append(img, p);
     bot_chat_container.appendChild(message_div);
     void message_div.offsetHeight;
     message_div.classList.add("on");
@@ -88,6 +231,7 @@ function scroll_to_bottom(){
     bot_chat_container.scrollTop = bot_chat_container.scrollHeight;
 }
 
+//Events
 send_prompt_btn?.addEventListener("click", send_message);
 
 prompt_input?.addEventListener("keydown", (e) =>{
@@ -96,3 +240,11 @@ prompt_input?.addEventListener("keydown", (e) =>{
         send_message();
     }
 });
+
+new_conversation_btn?.addEventListener("click", () => {
+    if (is_busy) return;
+    new_conversation();
+    close_aside();
+});
+
+logout_btn?.addEventListener("click", logout);

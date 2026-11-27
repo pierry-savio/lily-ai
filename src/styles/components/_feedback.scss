@@ -1,0 +1,39 @@
+@use '../variables/index' as var;
+
+// Mensagem de erro/sucesso dos formulários de login e cadastro
+p.form-message{
+    min-height: 20px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: var.$fs-default-mobile;
+
+    &.error{
+        color: #FF9E80;
+    }
+    &.success{
+        color: #C5E1A5;
+    }
+}
+
+// Botão "nova conversa" do aside
+button.new-conversation-btn{
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 14px;
+    background: var.$c-primary;
+    color: var.$c-text;
+    font-family: inherit;
+    font-size: var.$fs-default-mobile;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+
+    &:hover{
+        background: var.$c-secundary;
+    }
+    &:active{
+        transform: scale(0.97);
+    }
+}

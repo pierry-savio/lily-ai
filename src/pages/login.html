@@ -27,17 +27,18 @@
 
                 <div class="inputs">
                     <div class="input">
-                        <label for="name" id="name">NOME</label>
-                        <input type="text" id="name" placeholder="Digite seu nome...">
+                        <label for="email_input" id="email_label">EMAIL</label>
+                        <input type="email" id="email_input" placeholder="Digite seu email...">
                     </div>
 
                     <div class="input">
-                        <label for="name" id="name">SENHA</label>
-                        <input type="password" id="name" placeholder="Digite sua senha...">
+                        <label for="password_input" id="password_label">SENHA</label>
+                        <input type="password" id="password_input" placeholder="Digite sua senha...">
                     </div>
                 </div>
 
                 <button id="login_btn">ENTRAR</button>
+                <p class="form-message" id="form_message"></p>
             </div>
 
             <p class="register-btn">Não possui uma conta?
@@ -56,6 +57,7 @@
     </main>
 
     <script type="module" src="../scripts/main.js"></script>
+    <script type="module" src="../scripts/database/auth/login.js"></script>
     <script src="../scripts/dom/background.js "></script>
 </body>
 </html>

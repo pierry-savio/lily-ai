@@ -1,5 +1,3 @@
-//Ao adicionar esse js em um página HTML, ele renderiza o header automaticamente
-
 //Constantes do header
 const TITLE = "LILY AI"
 const LOGO_PATH = "./src/assets/images/favicon.svg";
