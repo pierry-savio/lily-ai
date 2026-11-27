@@ -2,6 +2,6 @@
 import { createClient } from '@supabase/supabase-js';
 
 export const supabase = createClient(
-    import.meta.env.VITE_SUPABASE_URL,
-    import.meta.env.VITE_SUPABASE_KEY
+    'https://ghykpchhgiyoyieqjoio.supabase.co',
+    'sb_publishable_yQLnYNdLG86lOdO6ZknFjQ_xUH0XSsa'
 );
