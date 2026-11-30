@@ -229,7 +229,12 @@ function append_message(message, role){
     if (role === "bot") p.innerHTML = format_bot_message(message);
     else p.textContent = message;
 
-    message_div.append(img, p);
+    if (role === "bot"){
+        message_div.append(img, p);
+    }
+    else{
+        message_div.append(p, img);
+    }
     bot_chat_container.appendChild(message_div);
     void message_div.offsetHeight;
     message_div.classList.add("on");
