@@ -1,4 +1,3 @@
-// ?no-inline faz o Vite gerar um arquivo real no build (em vez de embutir no JS)
 import bg_image from '../../assets/images/bg.svg?no-inline';
 
 const body = document.getElementsByTagName("body")[0];

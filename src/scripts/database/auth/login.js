@@ -6,14 +6,11 @@ const password_input = document.getElementById("password_input");
 const login_btn = document.getElementById("login_btn");
 const form_message = document.getElementById("form_message");
 
-// Caminho relativo a src/pages/login.html
 const CHAT_PAGE = "../../index.html";
 
-// Se já estiver logado, vai direto para o chat
 const { data: { session } } = await supabase.auth.getSession();
 if (session) window.location.replace(CHAT_PAGE);
 
-// Login event
 login_btn.addEventListener("click", async (event) => {
     event.preventDefault();
 
@@ -46,7 +43,6 @@ login_btn.addEventListener("click", async (event) => {
     }
 });
 
-// Enter dentro dos campos também faz login
 [email_input, password_input].forEach((input) => {
     input.addEventListener("keydown", (e) => {
         if (e.key === "Enter") login_btn.click();

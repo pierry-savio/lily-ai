@@ -1,4 +1,3 @@
-// Mostra uma mensagem de feedback (erro/sucesso) dentro de um elemento <p class="form-message">
 export function show_message(element, text, type = "error") {
     if (!element) return;
     element.textContent = text;
@@ -6,7 +5,6 @@ export function show_message(element, text, type = "error") {
     element.classList.add(type);
 }
 
-// Traduz os erros mais comuns do Supabase Auth para o usuário final
 export function translate_auth_error(error) {
     const msg = (error?.message || "").toLowerCase();
 

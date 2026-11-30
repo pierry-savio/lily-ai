@@ -1,5 +1,3 @@
-//Ao adicionar esse js em um página HTML, ele renderiza o header automaticamente
-//Os assets são importados para o Vite incluir (e renomear) os arquivos no build
 import logo from '../../assets/images/favicon.svg';
 import menu from '../../assets/icons/icon-menu.svg';
 
